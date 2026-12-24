@@ -1,0 +1,17 @@
+.DS_Store
+.claude/
+
+# Written by the apps themselves
+history.txt
+*_history
+*.db
+*.db-*
+*.log
+*.bak
+*.bak.*
+*.bak-*
+
+# Secrets belong in ~/.dotfiles-private
+*.pem
+*.key
+.env*

@@ -1,0 +1,7 @@
+# Day to day I use Nushell (see nushell/). This only covers the times zsh is started.
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+
+# Machine-only settings and tokens. Never committed.
+if [ -f "$HOME/.dotfiles-private/zshrc" ]; then
+  source "$HOME/.dotfiles-private/zshrc"
+fi

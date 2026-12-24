@@ -1,0 +1,13 @@
+# Used by .githooks/pre-commit on top of gitleaks' built-in rules.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sshpass-password"
+description = "Password passed to sshpass"
+regex = '''sshpass\s+-p\s*\S+'''
+
+[[rules]]
+id = "server-login"
+description = "Login to a specific server"
+regex = '''[\w.-]+@(ec2-[\d-]+|\d{1,3}(\.\d{1,3}){3})'''

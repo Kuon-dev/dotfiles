@@ -1,0 +1,11 @@
+# Name and email live in the private file, so a clone of this repo never commits as me.
+[include]
+	path = ~/.dotfiles-private/gitconfig
+[credential]
+	helper = osxkeychain
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential

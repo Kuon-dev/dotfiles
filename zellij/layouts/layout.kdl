@@ -1,0 +1,47 @@
+layout {
+  // Make tab bar visible but disable status bar
+  default_tab_template {
+    pane size=1 borderless=true {
+      plugin location="zellij:tab-bar"
+    }
+    children
+  }
+
+  // First tab: "services" with btop, chroma, and 4 nushell panes
+  tab name="services" {
+    pane split_direction="vertical" {
+      // Top section: btop and chroma side by side
+      pane split_direction="horizontal" {
+        pane command="btop"
+        pane command="chroma" {
+          args "run" "--path" "~/.local/share/vectorcode/chromadb/" "--port" "6131"
+        }
+      }
+      
+      // Bottom section: 4 nushell panes in a 2x2 grid
+      pane split_direction="horizontal" {
+        // Left column
+        pane split_direction="vertical" {
+          pane command="nu"
+          pane command="nu"
+        }
+        
+        // Right column
+        pane split_direction="vertical" {
+          pane command="nu"
+          pane command="nu"
+        }
+      }
+    }
+  }
+
+  // Second tab: "dev work" with just one pane
+  tab name="dev work" {
+    pane command="nu"
+  }
+
+  // Third tab: "personal" with just one pane
+  tab name="personal" {
+    pane command="nu"
+  }
+}
