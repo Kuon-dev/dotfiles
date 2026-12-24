@@ -2,4 +2,10 @@
 
 -- Load the sketchybar-package and prepare the helper binaries
 require("helpers")
-require("init")
+
+-- Load the theme picked with ./theme; without one, the classic theme
+local file = io.open(os.getenv("HOME") .. "/.local/state/sketchybar/theme")
+local theme = file and file:read("l")
+if file then file:close() end
+
+require(theme == "ma" and "themes.ma" or "init")

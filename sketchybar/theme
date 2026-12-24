@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Switch the bar's theme. The choice is remembered across restarts.
+#
+#   theme           swap to the other theme
+#   theme classic   the original: Tokyo Night pills on a purple bar
+#   theme ma        間: kanji, empty space and one red mark
+set -euo pipefail
+
+state="$HOME/.local/state/sketchybar/theme"
+current="$(cat "$state" 2>/dev/null || echo classic)"
+
+case "${1:-}" in
+  "") [[ "$current" == "ma" ]] && next=classic || next=ma ;;
+  classic | ma) next="$1" ;;
+  *) echo "usage: theme [classic|ma]" >&2; exit 2 ;;
+esac
+
+mkdir -p "$(dirname "$state")"
+"$HOME/.config/sketchybar/themes/ma/now_playing.sh" stop || true
+echo "$next" > "$state"
+sketchybar --reload
+echo "theme: $next"
